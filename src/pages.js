@@ -6,7 +6,9 @@ h1{margin-bottom:0} .sub{color:#555;margin-top:4px}
 table{border-collapse:collapse;width:100%;margin:12px 0} th,td{text-align:left;padding:8px;border-bottom:1px solid #ddd;vertical-align:top}
 .veg{color:#0a7d2c;font-weight:600} .nonveg{color:#b3261e;font-weight:600} .off{color:#888}
 code{background:#f2f2f2;padding:2px 6px;border-radius:4px} .box{background:#f7f7f2;border:1px solid #e3e3d8;border-radius:8px;padding:12px;margin:16px 0}
-button{padding:6px 10px;margin:2px;cursor:pointer} .pill{display:inline-block;padding:2px 8px;border-radius:99px;background:#eee;font-size:13px}
+button{padding:6px 10px;margin:2px;cursor:pointer} .pill{display:inline-block;padding:2px 8px;border-radius:99px;background:#efefef;color:#444;font-size:13px}
+.st-awaiting_payment{background:#FAEEDA;color:#633806} .st-paid{background:#E1F5EE;color:#085041} .st-ready{background:#E6F1FB;color:#0C447C}
+.st-collected{background:#EFEFEF;color:#444444} .st-cancelled{background:#FCEBEB;color:#791F1F}
 @media (prefers-color-scheme: dark){body{background:#111;color:#eee} .sub{color:#aaa} th,td{border-color:#333} code{background:#222} .box{background:#1b1b17;border-color:#333}}
 `;
 
@@ -38,7 +40,7 @@ export function ordersPage(orders) {
           const btn = (s, label) => `<button onclick="setStatus('${o.order_number}','${s}')">${label}</button>`;
           return `<tr><td><strong>${o.order_number}</strong><br><small>${new Date(o.created_at).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata' })}</small></td>
 <td>${items}</td><td>₹${o.total}<br><small>${esc(o.fulfilment)}</small></td><td>${esc(o.customer_name)}</td>
-<td><span class="pill">${esc(o.status.replace('_', ' '))}</span><br>${btn('paid', 'Mark paid')}${btn('ready', 'Ready')}${btn('collected', 'Collected')}</td></tr>`;
+<td><span class="pill st-${esc(o.status)}">${esc(o.status.replaceAll('_', ' '))}</span><br>${btn('paid', 'Mark paid')}${btn('ready', 'Ready')}${btn('collected', 'Collected')}</td></tr>`;
         })
         .join('')
     : '<tr><td colspan="5">No orders yet. Place one through an AI agent or the test script.</td></tr>';

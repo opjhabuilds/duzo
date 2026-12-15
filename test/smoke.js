@@ -44,8 +44,11 @@ assert.ok(list.length >= 1);
 assert.equal(list[0].order_number, 'DZ-0001');
 const page = await (await fetch(base + '/orders')).text();
 assert.ok(page.includes('DZ-0001'));
+assert.ok(page.includes('<span class="pill st-awaiting_payment">awaiting payment</span>'));
 const st = await fetch(base + '/api/orders/DZ-0001/status', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ status: 'paid' }) });
 assert.equal((await st.json()).status, 'paid');
+const paidPage = await (await fetch(base + '/orders')).text();
+assert.ok(paidPage.includes('<span class="pill st-paid">paid</span>'));
 
 console.log('ALL CHECKS PASSED');
 console.log('Sample UPI link:', order.upi_payment_link);
