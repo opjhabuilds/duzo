@@ -1,0 +1,36 @@
+{
+  "spec": "duzo-menu/0.1",
+  "restaurant": {
+    "id": "sample-kitchen",
+    "name": "Sample Kitchen",
+    "note": "A made-up restaurant for demonstration. Not a real business.",
+    "address": "12 Example Road, Andheri West, Mumbai 400053",
+    "pincode": "400053",
+    "city": "Mumbai",
+    "phone": "+91-00000-00000",
+    "hours": "11:00-23:00 daily",
+    "cuisine": ["North Indian", "Thali"]
+  },
+  "currency": "INR",
+  "payment": {
+    "method": "upi",
+    "upi_id": "samplekitchen@examplebank",
+    "payee_name": "Sample Kitchen",
+    "confirmation": "manual"
+  },
+  "fulfilment": ["pickup"],
+  "terms": {
+    "commission": "none",
+    "statement": "No commission. The full amount goes directly to the restaurant's own UPI ID. No platform takes a cut of this order.",
+    "payment_note": "Payment is confirmed by the restaurant by hand in v0.1."
+  },
+  "items": [
+    { "id": "veg-thali", "name": "Veg Thali", "description": "2 sabzi, dal, rice, 3 roti, salad, sweet", "price": 180, "diet": "veg", "available": true },
+    { "id": "paneer-butter-masala", "name": "Paneer Butter Masala", "description": "Creamy tomato gravy, 250 g", "price": 220, "diet": "veg", "available": true },
+    { "id": "dal-tadka", "name": "Dal Tadka", "description": "Yellow dal with ghee tadka, 250 g", "price": 140, "diet": "veg", "available": true },
+    { "id": "butter-chicken", "name": "Butter Chicken", "description": "Boneless chicken in butter gravy, 250 g", "price": 280, "diet": "non-veg", "available": true },
+    { "id": "chicken-thali", "name": "Chicken Thali", "description": "Chicken curry, dal, rice, 3 roti, salad, sweet", "price": 240, "diet": "non-veg", "available": true },
+    { "id": "butter-naan", "name": "Butter Naan", "description": "Tandoor naan with butter", "price": 40, "diet": "veg", "available": true },
+    { "id": "gulab-jamun", "name": "Gulab Jamun (2 pcs)", "description": "Warm, in sugar syrup", "price": 60, "diet": "veg", "available": false }
+  ]
+}
