@@ -9,6 +9,17 @@ Status: v0.1 demo, December 2026. Built for the Mozilla Foundation Fellowship 20
 Live demo: https://duzo.vercel.app
 MCP endpoint: https://duzo.vercel.app/mcp
 
+## Try it in 60 seconds
+
+1. In Claude (claude.ai), add a custom connector: Explore, Plugins, Add, Add custom connector. Name: Duzo. URL: https://duzo.vercel.app/mcp. No sign-in needed.
+2. Start a new chat, switch Duzo on, and ask: "Show me the Duzo menu. Then order 2 Veg Thali and 1 Butter Naan for pickup, name Test."
+3. Claude reads the restaurant's own menu, asks you to confirm, then places the order and gives you an order number and a UPI payment link. Do not pay: the demo UPI ID is made up.
+4. Open https://duzo.vercel.app/orders to see the restaurant's side. The restaurant marks the order paid after checking its own UPI app.
+
+Any MCP client that supports remote servers works the same way. Please use a made-up name: the demo order list is public.
+
+![Order list after an AI agent placed an order and the restaurant marked it paid](docs/order-list-paid.png)
+
 ## What is real today
 
 - Menu spec v0.1 and JSON schema (`spec/`)
