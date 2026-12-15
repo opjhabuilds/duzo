@@ -6,8 +6,8 @@ Duzo is an open project (MIT), stewarded by SmartBozo Labs until a working group
 
 Status: v0.1 demo, December 2026. Built for the Mozilla Foundation Fellowship 2027-28 application. Developed in the open.
 
-Live demo: DEMO_URL_HERE
-MCP endpoint: DEMO_URL_HERE/mcp
+Live demo: https://duzo.vercel.app
+MCP endpoint: https://duzo.vercel.app/mcp
 
 ## What is real today
 
