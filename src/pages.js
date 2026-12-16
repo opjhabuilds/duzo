@@ -246,7 +246,7 @@ export function homePage({ base, joined = false, joinError = '', form = {} }) {
 <li>Payment is confirmed by the restaurant by hand.</li>
 <li>Pickup only, no delivery.</li>
 <li>No billing software connection or voice line yet.</li>
-<li>Today an assistant needs the Duzo connector added (this works in Claude). Ordering through assistants that browse the web, like Muse, Instinct and Grok, is planned.</li>
+<li>Today a customer adds the Duzo connector link to their assistant. Tested in Claude; ChatGPT, Gemini, Grok, Muse and Instinct also accept connector links but are not tested yet. One-tap listings in their app directories, and a web order page that needs no connector, are planned.</li>
 </ul></div>
 </div>
 </div></section>
