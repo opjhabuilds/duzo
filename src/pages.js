@@ -69,6 +69,7 @@ section:last-of-type{border-bottom:none}
 .steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
 .steps li:before{content:counter(s);font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:22px;width:44px;height:44px;border:2px solid var(--leaf);color:var(--leaf);display:flex;align-items:center;justify-content:center;border-radius:3px}
 .steps h3{margin:6px 0 4px}
+.howvid{margin:24px 0 0;max-width:760px}.howvid video{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:3px;background:var(--tint)}.howvid figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
 ul.plain{padding-left:20px;margin:0 0 1em}
 ul.plain li{margin-bottom:8px}
@@ -197,6 +198,8 @@ export function homePage({ base, joined = false, joinError = '', form = {} }) {
 
 <section><div class="wrap">
 <h2>How an order reaches you</h2>
+<figure class="howvid"><video id="howvid" muted loop playsinline preload="metadata" poster="/video/how-it-works-poster.jpg" width="1280" height="720" aria-label="Animation: a restaurant publishes its menu, an AI assistant finds it in the open Duzo registry, and the order lands on the restaurant's order screen, paid by UPI with zero commission. Sample restaurant."><source src="/video/how-it-works.mp4" type="video/mp4"></video><figcaption>How an order reaches you, in 23 seconds. Sample restaurant with made-up details.</figcaption></figure>
+<script>(function(){var v=document.getElementById('howvid');if(!v)return;var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){v.controls=true;return;}if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}});},{threshold:0.3}).observe(v);}else{v.play();}})();</script>
 <ol class="steps">
 <li><div><h3>You publish your menu</h3><p>One file with your dishes, prices, veg or non-veg, what is available right now and your UPI ID. You can change it any time, for example when a dish sells out.</p></div></li>
 <li><div><h3>An AI assistant finds you</h3><p>A customer asks Claude, ChatGPT or another assistant for food nearby. The assistant searches the open Duzo registry, reads your menu and checks what is available.</p></div></li>
