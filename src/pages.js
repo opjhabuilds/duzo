@@ -215,7 +215,8 @@ export function homePage({ base, joined = false, joinError = '', form = {} }) {
 <div><h2>What it will cost</h2>
 <p>The standard and the software are free and open source.</p>
 <p>When Duzo opens to restaurants, SmartBozo Labs will offer paid help for those who want it: setting up your menu, hosting it, and a phone line that takes voice orders in Hindi and Hinglish. Prices are not set yet. The restaurants in the co-design group will help decide them.</p>
-<p>Duzo can sit next to the delivery apps you already use. Agent orders through Duzo come to you directly.</p></div>
+<p>Duzo can sit next to the delivery apps you already use. Agent orders through Duzo come to you directly.</p>
+<p>Planned, not built yet: Duzo orders arriving inside the billing software you already use, and booking a rider at a fixed fee when you need delivery.</p></div>
 </div></section>
 
 <section><div class="wrap">
@@ -237,7 +238,7 @@ export function homePage({ base, joined = false, joinError = '', form = {} }) {
 <li>Orders saved, with an order screen for each restaurant</li>
 </ul></div>
 <div><h3>Not yet</h3><ul class="plain">
-<li>No real restaurant uses Duzo yet. Conversations with restaurants started in December 2026.</li>
+<li>No real restaurant uses Duzo yet. Conversations with restaurants started in December 2026, and the first cafe joined the co-design group on 16 December.</li>
 <li>Payment is confirmed by the restaurant by hand.</li>
 <li>Pickup only, no delivery.</li>
 <li>No billing software connection or voice line yet.</li>

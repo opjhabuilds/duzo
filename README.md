@@ -65,8 +65,8 @@ Never upload a `.env` file or any key to this repo.
 ## Plan
 
 1. Spec v0.5 with 10 restaurants as co-designers, who decide what is in it
-2. A first real pickup order, then one tested delivery route
-3. A POS connector, then ONDC mapping so restaurants can export to that network
+2. A first real pickup order, then an open delivery adapter (a fixed delivery fee and a rider request) tested with one on-demand delivery partner
+3. A plug-and-play POS connector, Petpooja first (subject to their partner approval), then ONDC mapping so restaurants can export to that network
 4. Hinglish voice bridge and an open registry
 5. Spec v1.0, a working group and a handbook for restaurants
 
