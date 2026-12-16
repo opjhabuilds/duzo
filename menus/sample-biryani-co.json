@@ -1,0 +1,85 @@
+{
+  "spec": "duzo-menu/0.1",
+  "restaurant": {
+    "id": "sample-biryani-co",
+    "name": "Sample Biryani Co.",
+    "sample": true,
+    "note": "A made-up restaurant for demonstration. Not a real business.",
+    "address": "Example Lane, Malad West, Mumbai 400064",
+    "area": "Malad West",
+    "pincode": "400064",
+    "city": "Mumbai",
+    "phone": "+91-00000-00000",
+    "hours": "12:00-01:00 daily",
+    "cuisine": [
+      "Biryani",
+      "Mughlai",
+      "Cloud kitchen"
+    ]
+  },
+  "currency": "INR",
+  "payment": {
+    "method": "upi",
+    "upi_id": "samplebiryani@examplebank",
+    "payee_name": "Sample Biryani Co.",
+    "confirmation": "manual"
+  },
+  "fulfilment": [
+    "pickup"
+  ],
+  "terms": {
+    "commission": "none",
+    "statement": "No commission. The full amount goes directly to the restaurant's own UPI ID. No platform takes a cut of this order.",
+    "payment_note": "Payment is confirmed by the restaurant by hand in v0.1."
+  },
+  "items": [
+    {
+      "id": "chicken-dum-biryani",
+      "name": "Chicken Dum Biryani",
+      "description": "Slow-cooked, with raita and salan, serves 1",
+      "price": 289,
+      "diet": "non-veg",
+      "available": true
+    },
+    {
+      "id": "mutton-biryani",
+      "name": "Mutton Biryani",
+      "description": "Bone-in mutton, with raita and salan, serves 1",
+      "price": 379,
+      "diet": "non-veg",
+      "available": true
+    },
+    {
+      "id": "veg-dum-biryani",
+      "name": "Veg Dum Biryani",
+      "description": "Seasonal vegetables, with raita, serves 1",
+      "price": 229,
+      "diet": "veg",
+      "available": true
+    },
+    {
+      "id": "egg-biryani",
+      "name": "Egg Biryani",
+      "description": "Two boiled eggs, with raita, serves 1",
+      "price": 219,
+      "diet": "egg",
+      "available": true
+    },
+    {
+      "id": "chicken-65",
+      "name": "Chicken 65",
+      "description": "Spicy fried chicken, 200 g",
+      "price": 249,
+      "diet": "non-veg",
+      "available": false
+    },
+    {
+      "id": "phirni",
+      "name": "Phirni",
+      "description": "Chilled rice pudding in a clay pot",
+      "price": 89,
+      "diet": "veg",
+      "available": true
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "spec": "duzo-menu/0.1",
+  "restaurant": {
+    "id": "sample-udupi-cafe",
+    "name": "Sample Udupi Cafe",
+    "sample": true,
+    "note": "A made-up restaurant for demonstration. Not a real business.",
+    "address": "Example Lane, Kandivali East, Mumbai 400101",
+    "area": "Kandivali East",
+    "pincode": "400101",
+    "city": "Mumbai",
+    "phone": "+91-00000-00000",
+    "hours": "07:00-22:30 daily",
+    "cuisine": [
+      "South Indian",
+      "Breakfast",
+      "Pure veg"
+    ]
+  },
+  "currency": "INR",
+  "payment": {
+    "method": "upi",
+    "upi_id": "sampleudupi@examplebank",
+    "payee_name": "Sample Udupi Cafe",
+    "confirmation": "manual"
+  },
+  "fulfilment": [
+    "pickup"
+  ],
+  "terms": {
+    "commission": "none",
+    "statement": "No commission. The full amount goes directly to the restaurant's own UPI ID. No platform takes a cut of this order.",
+    "payment_note": "Payment is confirmed by the restaurant by hand in v0.1."
+  },
+  "items": [
+    {
+      "id": "masala-dosa",
+      "name": "Masala Dosa",
+      "description": "With sambar and two chutneys",
+      "price": 110,
+      "diet": "veg",
+      "available": true
+    },
+    {
+      "id": "idli-sambar",
+      "name": "Idli Sambar (2 pcs)",
+      "description": "Steamed rice cakes with sambar and chutney",
+      "price": 70,
+      "diet": "veg",
+      "available": true
+    },
+    {
+      "id": "medu-vada",
+      "name": "Medu Vada (2 pcs)",
+      "description": "Crisp lentil fritters with sambar",
+      "price": 80,
+      "diet": "veg",
+      "available": true
+    },
+    {
+      "id": "rava-uttapam",
+      "name": "Rava Uttapam",
+      "description": "Onion and tomato topping",
+      "price": 120,
+      "diet": "veg",
+      "available": true
+    },
+    {
+      "id": "filter-coffee",
+      "name": "Filter Coffee",
+      "description": "South Indian filter coffee, 150 ml",
+      "price": 45,
+      "diet": "veg",
+      "available": true
+    },
+    {
+      "id": "mysore-pak",
+      "name": "Mysore Pak (2 pcs)",
+      "description": "Ghee sweet",
+      "price": 60,
+      "diet": "veg",
+      "available": false
+    }
+  ]
+}

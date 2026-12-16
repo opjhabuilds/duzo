@@ -1,10 +1,27 @@
-// The three Duzo tools. The MCP server and the plain web API both call these.
-import { loadMenu, toPaise, rupeesText, upiLink } from './menu.js';
+// The Duzo tools. The MCP server and the web pages both call these.
+import { allMenus, loadMenu, toPaise, rupeesText, upiLink, DEFAULT_RESTAURANT } from './menu.js';
+import { findRestaurants } from './registry.js';
 import { addOrder } from './store.js';
 import { checkOrderLimits } from './limits.js';
 
-export function getMenu() {
-  const m = loadMenu();
+const unknown = (id) => ({
+  ok: false,
+  error: `Unknown restaurant: ${id}. Use find_restaurants to see the ids.`,
+  restaurant_ids: allMenus().map((m) => m.restaurant.id),
+});
+
+export function find(args = {}, base = '') {
+  const results = findRestaurants(args, base);
+  return {
+    count: results.length,
+    note: 'All restaurants on this demo server are made-up samples. Orders are real records but no food is made and the UPI IDs are fake.',
+    restaurants: results,
+  };
+}
+
+export function getMenu(restaurantId = DEFAULT_RESTAURANT) {
+  const m = loadMenu(restaurantId);
+  if (!m) return unknown(restaurantId);
   return {
     spec: m.spec,
     restaurant: m.restaurant,
@@ -15,8 +32,9 @@ export function getMenu() {
   };
 }
 
-export function checkAvailability(itemIds) {
-  const m = loadMenu();
+export function checkAvailability(itemIds, restaurantId = DEFAULT_RESTAURANT) {
+  const m = loadMenu(restaurantId);
+  if (!m) return unknown(restaurantId);
   return itemIds.map((id) => {
     const it = m.items.find((x) => x.id === id);
     if (!it) return { item_id: id, found: false, available: false };
@@ -24,8 +42,9 @@ export function checkAvailability(itemIds) {
   });
 }
 
-export async function placeOrder({ items, customer_name, fulfilment }, ctx = {}) {
-  const m = loadMenu();
+export async function placeOrder({ restaurant_id, items, customer_name, fulfilment }, ctx = {}) {
+  const m = loadMenu(restaurant_id || DEFAULT_RESTAURANT);
+  if (!m) return unknown(restaurant_id);
   const mode = fulfilment || 'pickup';
   if (!m.fulfilment.includes(mode)) {
     return { ok: false, error: `This restaurant only offers: ${m.fulfilment.join(', ')}.` };
@@ -55,6 +74,7 @@ export async function placeOrder({ items, customer_name, fulfilment }, ctx = {})
   return {
     ok: true,
     order_number: order.order_number,
+    restaurant: { id: m.restaurant.id, name: m.restaurant.name, sample: Boolean(m.restaurant.sample) },
     status: order.status,
     fulfilment: mode,
     lines,
@@ -63,6 +83,8 @@ export async function placeOrder({ items, customer_name, fulfilment }, ctx = {})
     upi_payment_link: upiLink(m, order.order_number, total),
     pay_to: m.payment.upi_id,
     terms: m.terms.statement,
-    note: 'Payment goes straight to the restaurant. The restaurant confirms it by hand in this version.',
+    note: m.restaurant.sample
+      ? 'This is a made-up sample restaurant. Do not pay: the UPI ID is fake. In a real restaurant, payment goes straight to the restaurant and the restaurant confirms it by hand in this version.'
+      : 'Payment goes straight to the restaurant. The restaurant confirms it by hand in this version.',
   };
 }

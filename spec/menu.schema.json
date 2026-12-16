@@ -3,43 +3,128 @@
   "$id": "urn:duzo:menu-schema:0.1",
   "title": "Duzo menu v0.1",
   "type": "object",
-  "required": ["spec", "restaurant", "currency", "payment", "fulfilment", "terms", "items"],
+  "required": [
+    "spec",
+    "restaurant",
+    "currency",
+    "payment",
+    "fulfilment",
+    "terms",
+    "items"
+  ],
   "properties": {
-    "spec": { "const": "duzo-menu/0.1" },
+    "spec": {
+      "const": "duzo-menu/0.1"
+    },
     "restaurant": {
       "type": "object",
-      "required": ["id", "name", "city", "pincode"],
+      "required": [
+        "id",
+        "name",
+        "city",
+        "pincode"
+      ],
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-        "name": { "type": "string" },
-        "note": { "type": "string" },
-        "address": { "type": "string" },
-        "pincode": { "type": "string", "pattern": "^[0-9]{6}$" },
-        "city": { "type": "string" },
-        "phone": { "type": "string" },
-        "hours": { "type": "string" },
-        "cuisine": { "type": "array", "items": { "type": "string" } }
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "sample": {
+          "type": "boolean",
+          "description": "true for made-up demo restaurants"
+        },
+        "note": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "area": {
+          "type": "string",
+          "description": "Neighbourhood, for search"
+        },
+        "pincode": {
+          "type": "string",
+          "pattern": "^[0-9]{6}$"
+        },
+        "city": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "hours": {
+          "type": "string",
+          "description": "Opening hours as HH:MM-HH:MM in local time, then words. A closing time before the opening time means after midnight.",
+          "pattern": "^[0-2][0-9]:[0-5][0-9]-[0-2][0-9]:[0-5][0-9]"
+        },
+        "cuisine": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
-    "currency": { "const": "INR" },
+    "currency": {
+      "const": "INR"
+    },
     "payment": {
       "type": "object",
-      "required": ["method", "upi_id", "payee_name", "confirmation"],
+      "required": [
+        "method",
+        "upi_id",
+        "payee_name",
+        "confirmation"
+      ],
       "properties": {
-        "method": { "const": "upi" },
-        "upi_id": { "type": "string", "pattern": "^[A-Za-z0-9.\\-_]+@[A-Za-z0-9]+$" },
-        "payee_name": { "type": "string" },
-        "confirmation": { "enum": ["manual", "webhook"] }
+        "method": {
+          "const": "upi"
+        },
+        "upi_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9.\\-_]+@[A-Za-z0-9]+$"
+        },
+        "payee_name": {
+          "type": "string"
+        },
+        "confirmation": {
+          "enum": [
+            "manual",
+            "webhook"
+          ]
+        }
       }
     },
-    "fulfilment": { "type": "array", "minItems": 1, "items": { "enum": ["pickup", "delivery"] } },
+    "fulfilment": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "pickup",
+          "delivery"
+        ]
+      }
+    },
     "terms": {
       "type": "object",
-      "required": ["commission", "statement"],
+      "required": [
+        "commission",
+        "statement"
+      ],
       "properties": {
-        "commission": { "type": "string" },
-        "statement": { "type": "string" },
-        "payment_note": { "type": "string" }
+        "commission": {
+          "type": "string"
+        },
+        "statement": {
+          "type": "string"
+        },
+        "payment_note": {
+          "type": "string"
+        }
       }
     },
     "items": {
@@ -47,14 +132,38 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "name", "price", "diet", "available"],
+        "required": [
+          "id",
+          "name",
+          "price",
+          "diet",
+          "available"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-          "name": { "type": "string" },
-          "description": { "type": "string" },
-          "price": { "type": "number", "minimum": 0 },
-          "diet": { "enum": ["veg", "non-veg", "egg"] },
-          "available": { "type": "boolean" }
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "diet": {
+            "enum": [
+              "veg",
+              "non-veg",
+              "egg"
+            ]
+          },
+          "available": {
+            "type": "boolean"
+          }
         }
       }
     }

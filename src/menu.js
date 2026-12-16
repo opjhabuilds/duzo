@@ -1,13 +1,25 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+// Menu files. Each restaurant on this server has one JSON menu file in menus/.
+// The list below is written out by hand so the hosting service bundles every file.
+// To add a restaurant: add its file to menus/ and one line here.
+import { createRequire } from 'node:module';
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const MENU_FILE = process.env.MENU_FILE || path.join(here, '..', 'menus', 'sample-menu.json');
+const require = createRequire(import.meta.url);
+const MENUS = [
+  require('../menus/sample-menu.json'),
+  require('../menus/sample-udupi-cafe.json'),
+  require('../menus/sample-biryani-co.json'),
+  require('../menus/sample-bakehouse.json'),
+];
 
-export function loadMenu() {
-  // Read fresh each time so editing the file changes availability without a restart.
-  return JSON.parse(fs.readFileSync(MENU_FILE, 'utf8'));
+// The first restaurant answers calls that name no restaurant (how v0.1 worked).
+export const DEFAULT_RESTAURANT = MENUS[0].restaurant.id;
+
+export function allMenus() {
+  return MENUS;
+}
+
+export function loadMenu(id = DEFAULT_RESTAURANT) {
+  return MENUS.find((m) => m.restaurant.id === id) || null;
 }
 
 // Money is handled in paise (whole numbers) to avoid decimal bugs.

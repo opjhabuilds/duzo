@@ -1,0 +1,84 @@
+{
+  "spec": "duzo-menu/0.1",
+  "restaurant": {
+    "id": "sample-bakehouse",
+    "name": "Sample Bakehouse",
+    "sample": true,
+    "note": "A made-up restaurant for demonstration. Not a real business.",
+    "address": "Example Lane, Goregaon East, Mumbai 400063",
+    "area": "Goregaon East",
+    "pincode": "400063",
+    "city": "Mumbai",
+    "phone": "+91-00000-00000",
+    "hours": "09:00-21:00 daily",
+    "cuisine": [
+      "Bakery",
+      "Cafe"
+    ]
+  },
+  "currency": "INR",
+  "payment": {
+    "method": "upi",
+    "upi_id": "samplebakehouse@examplebank",
+    "payee_name": "Sample Bakehouse",
+    "confirmation": "manual"
+  },
+  "fulfilment": [
+    "pickup"
+  ],
+  "terms": {
+    "commission": "none",
+    "statement": "No commission. The full amount goes directly to the restaurant's own UPI ID. No platform takes a cut of this order.",
+    "payment_note": "Payment is confirmed by the restaurant by hand in v0.1."
+  },
+  "items": [
+    {
+      "id": "chicken-puff",
+      "name": "Chicken Puff",
+      "description": "Flaky pastry, spiced chicken filling",
+      "price": 60,
+      "diet": "non-veg",
+      "available": true
+    },
+    {
+      "id": "veg-puff",
+      "name": "Veg Puff",
+      "description": "Flaky pastry, spiced potato and peas",
+      "price": 40,
+      "diet": "veg",
+      "available": true
+    },
+    {
+      "id": "egg-puff",
+      "name": "Egg Puff",
+      "description": "Half a boiled egg in spiced onion masala",
+      "price": 45,
+      "diet": "egg",
+      "available": true
+    },
+    {
+      "id": "banana-walnut-cake",
+      "name": "Banana Walnut Cake",
+      "description": "Eggless loaf, 400 g",
+      "price": 320,
+      "diet": "veg",
+      "available": true
+    },
+    {
+      "id": "chocolate-brownie",
+      "name": "Chocolate Brownie",
+      "description": "Contains egg",
+      "price": 90,
+      "diet": "egg",
+      "available": true
+    },
+    {
+      "id": "pav-loaf",
+      "name": "Pav (6 pcs)",
+      "description": "Fresh ladi pav, baked this morning",
+      "price": 30,
+      "diet": "veg",
+      "available": false
+    }
+  ]
+}

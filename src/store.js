@@ -34,6 +34,17 @@ async function db() {
         ip_hash TEXT
       );
       CREATE INDEX IF NOT EXISTS duzo_orders_created_idx ON duzo_orders (created_at);
+      CREATE TABLE IF NOT EXISTS duzo_signups (
+        id BIGSERIAL PRIMARY KEY,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+        restaurant_name TEXT NOT NULL,
+        contact_name TEXT NOT NULL,
+        contact TEXT NOT NULL,
+        area TEXT,
+        kind TEXT,
+        message TEXT,
+        ip_hash TEXT
+      );
     `).catch((e) => { ready = null; throw e; });
   }
   await ready;
@@ -56,6 +67,7 @@ const fromRow = (r) => ({
 const here = path.dirname(fileURLToPath(import.meta.url));
 const FILE = () => process.env.ORDERS_FILE || path.join(here, '..', 'data', 'orders.json');
 let mem = null;
+const memSignups = [];
 
 function memLoad() {
   if (mem) return mem;
@@ -101,13 +113,19 @@ export async function addOrder(order) {
   return shown;
 }
 
-export async function listOrders(limit = 100) {
+export async function listOrders({ restaurantId = null, limit = 100 } = {}) {
   if (dbUrl()) {
     const p = await db();
-    const { rows } = await p.query('SELECT * FROM duzo_orders ORDER BY id DESC LIMIT $1', [limit]);
+    const { rows } = restaurantId
+      ? await p.query('SELECT * FROM duzo_orders WHERE restaurant_id = $1 ORDER BY id DESC LIMIT $2', [restaurantId, limit])
+      : await p.query('SELECT * FROM duzo_orders ORDER BY id DESC LIMIT $1', [limit]);
     return rows.map(fromRow);
   }
-  return [...memLoad()].reverse().slice(0, limit).map(({ _ip, ...o }) => o);
+  return [...memLoad()]
+    .reverse()
+    .filter((o) => !restaurantId || o.restaurant_id === restaurantId)
+    .slice(0, limit)
+    .map(({ _ip, ...o }) => o);
 }
 
 export async function setStatus(orderNumber, status) {
@@ -135,6 +153,46 @@ export async function countOrdersSince(sinceMs, ipHash = null) {
     return rows[0].n;
   }
   return memLoad().filter((o) => new Date(o.created_at) >= since && (!ipHash || o._ip === ipHash)).length;
+}
+
+// ---------- Co-design sign-ups from the website ----------
+export async function addSignup(s) {
+  if (dbUrl()) {
+    const p = await db();
+    const { rows } = await p.query(
+      `INSERT INTO duzo_signups (restaurant_name, contact_name, contact, area, kind, message, ip_hash)
+       VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id, created_at`,
+      [s.restaurant_name, s.contact_name, s.contact, s.area || null, s.kind || null, s.message || null, s.ip_hash || null]
+    );
+    return { id: Number(rows[0].id), created_at: new Date(rows[0].created_at).toISOString() };
+  }
+  const row = { id: memSignups.length + 1, created_at: new Date().toISOString(), ...s };
+  memSignups.push(row);
+  return { id: row.id, created_at: row.created_at };
+}
+
+export async function listSignups(limit = 200) {
+  if (dbUrl()) {
+    const p = await db();
+    const { rows } = await p.query(
+      'SELECT id, created_at, restaurant_name, contact_name, contact, area, kind, message FROM duzo_signups ORDER BY id DESC LIMIT $1',
+      [limit]
+    );
+    return rows.map((r) => ({ ...r, id: Number(r.id), created_at: new Date(r.created_at).toISOString() }));
+  }
+  return [...memSignups].reverse().slice(0, limit).map(({ ip_hash, ...r }) => r);
+}
+
+export async function countSignupsSince(sinceMs, ipHash = null) {
+  const since = new Date(sinceMs);
+  if (dbUrl()) {
+    const p = await db();
+    const { rows } = ipHash
+      ? await p.query('SELECT count(*)::int AS n FROM duzo_signups WHERE created_at >= $1 AND ip_hash = $2', [since, ipHash])
+      : await p.query('SELECT count(*)::int AS n FROM duzo_signups WHERE created_at >= $1', [since]);
+    return rows[0].n;
+  }
+  return memSignups.filter((r) => new Date(r.created_at) >= since && (!ipHash || r.ip_hash === ipHash)).length;
 }
 
 export async function closeStore() {

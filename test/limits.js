@@ -8,6 +8,9 @@ import path from 'node:path';
 
 process.env.ORDERS_FILE = path.join(os.tmpdir(), 'duzo-limit-orders.json');
 process.env.ORDER_LIMIT_PER_HOUR = '2';
+// The limit test always runs in memory, so it never touches a real database.
+delete process.env.DATABASE_URL;
+delete process.env.POSTGRES_URL;
 try { fs.unlinkSync(process.env.ORDERS_FILE); } catch {}
 
 const { createApp } = await import('../src/http.js');
