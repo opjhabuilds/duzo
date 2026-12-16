@@ -202,8 +202,8 @@ export function homePage({ base, joined = false, joinError = '', form = {} }) {
 <script>(function(){var v=document.getElementById('howvid');if(!v)return;var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){v.controls=true;return;}if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}});},{threshold:0.3}).observe(v);}else{v.play();}})();</script>
 <ol class="steps">
 <li><div><h3>You publish your menu</h3><p>One file with your dishes, prices, veg or non-veg, what is available right now and your UPI ID. You can change it any time, for example when a dish sells out.</p></div></li>
-<li><div><h3>An AI assistant finds you</h3><p>A customer asks Claude, ChatGPT or another assistant for food nearby. The assistant searches the open Duzo registry, reads your menu and checks what is available.</p></div></li>
-<li><div><h3>The order lands with you</h3><p>The customer confirms and pays your UPI ID directly. The order appears on your order screen, and you mark it paid, ready and collected.</p></div></li>
+<li><div><h3>An AI assistant finds you</h3><p>A customer asks an AI assistant for food nearby: Claude, ChatGPT, Gemini, Grok, Meta's Muse, Instinct or another. The assistant searches the open Duzo registry, reads your menu and checks what is available.</p></div></li>
+<li><div><h3>The order lands with you</h3><p>The customer confirms and pays your UPI ID directly. The order lands in your billing software (POS connection planned) or, for smaller restaurants, on a simple Duzo order page we set up for you, where you mark it paid, ready and collected.</p></div></li>
 </ol>
 </div></section>
 
@@ -246,6 +246,7 @@ export function homePage({ base, joined = false, joinError = '', form = {} }) {
 <li>Payment is confirmed by the restaurant by hand.</li>
 <li>Pickup only, no delivery.</li>
 <li>No billing software connection or voice line yet.</li>
+<li>Today an assistant needs the Duzo connector added (this works in Claude). Ordering through assistants that browse the web, like Muse, Instinct and Grok, is planned.</li>
 </ul></div>
 </div>
 </div></section>
