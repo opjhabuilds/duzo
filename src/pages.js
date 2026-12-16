@@ -236,9 +236,10 @@ export function homePage({ base, joined = false, joinError = '', form = {} }) {
 <li>A live server that AI assistants connect to</li>
 <li>Four made-up sample restaurants and an open registry</li>
 <li>Orders saved, with an order screen for each restaurant</li>
+<li>The first cafe in Mumbai joined the co-design group on 16 December</li>
 </ul></div>
 <div><h3>Not yet</h3><ul class="plain">
-<li>No real restaurant uses Duzo yet. Conversations with restaurants started in December 2026, and the first cafe joined the co-design group on 16 December.</li>
+<li>No real restaurant takes orders through Duzo yet. Conversations with restaurants started in December 2026.</li>
 <li>Payment is confirmed by the restaurant by hand.</li>
 <li>Pickup only, no delivery.</li>
 <li>No billing software connection or voice line yet.</li>
