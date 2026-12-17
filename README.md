@@ -2,7 +2,7 @@
 
 An open menu and ordering spec so a restaurant can take orders from AI agents (Claude, ChatGPT and others) directly, with no platform in the middle and no commission. This repo holds the spec, a reference MCP server, an open registry, the website and four sample menus.
 
-Duzo is an open project (MIT) by Omprakash Jha, stewarded by SmartBozo Labs until a working group of restaurants takes it over. SmartBozo Labs will offer optional hosted services; nothing in the open spec depends on them.
+Duzo is an open project (MIT) by Omprakash Jha, who looks after it through SmartBozo Labs, his one-person sole proprietorship, until a working group of restaurants takes it over. Through SmartBozo Labs he will also offer optional hosted services; nothing in the open spec depends on them.
 
 Status: v0.2 demo, December 2026. Built for the Mozilla Foundation Fellowship 2027-28 application. Developed in the open.
 
@@ -14,7 +14,7 @@ MCP endpoint: https://duzo.now/mcp
 1. In Claude (claude.ai), add a custom connector: Explore, Plugins, Add, Add custom connector. Name: Duzo. URL: https://duzo.now/mcp. No sign-in needed.
 2. Start a new chat, switch Duzo on, and ask: "Find a veg place open now in Kandivali and show me the menu." Or: "Order 2 Veg Thali and 1 Butter Naan from Sample Kitchen for pickup, name Test."
 3. Claude searches the registry, reads the restaurant's own menu, asks you to confirm, then places the order and gives you an order number and a UPI payment link. Do not pay: the demo UPI IDs are made up.
-4. The restaurant's side is at https://duzo.now/orders. It is locked with a password; reviewers of our application have it.
+4. The restaurant's side is at https://duzo.now/orders. It is locked with a password because it is for restaurant staff only. The demo video shows an order arriving: https://youtu.be/OC25Mudnusc
 
 Any MCP client that supports remote servers works the same way. Please use a made-up name.
 
@@ -76,8 +76,8 @@ Zomato and Swiggy now run MCP servers, so agent ordering is real, but it goes th
 
 ## Contributing
 
-Open an issue or a pull request. Restaurant owners are especially welcome. Tell us what the menu file is missing.
+Open an issue or a pull request. Restaurant owners are especially welcome. Tell me what the menu file is missing.
 
 ## Licence
 
-MIT. See `LICENSE`. The code is free to use. The Duzo name is a product brand of SmartBozo Labs. The fonts in `public/fonts` (Bricolage Grotesque, IBM Plex Sans) are under the SIL Open Font License; their licence files sit next to them.
+MIT. See `LICENSE`. The code is free to use. The Duzo name is held by Omprakash Jha (SmartBozo Labs, his one-person sole proprietorship). The fonts in `public/fonts` (Bricolage Grotesque, IBM Plex Sans) are under the SIL Open Font License; their licence files sit next to them.

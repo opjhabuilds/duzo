@@ -112,7 +112,7 @@ assert.equal(r.status, 400);
 assert.match(await r.text(), /phone number or an email/);
 r = await fetch(base + '/join', form({ restaurant_name: 'Test Dhaba', contact_name: 'Test Owner', contact: 'test@example.com', area: 'Malad', kind: 'Cloud kitchen', message: 'Hello', consent: 'yes' }));
 assert.equal(r.status, 200);
-assert.match(await r.text(), /Your details reached us/);
+assert.match(await r.text(), /Your details reached me/);
 r = await fetch(base + '/join', form({ restaurant_name: 'Spam', contact_name: 'Spam', contact: 'a@b.co', consent: 'yes', website: 'http://spam' }));
 assert.equal(r.status, 200);
 const signups = await (await fetch(base + '/signups', auth)).text();

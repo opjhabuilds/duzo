@@ -2,7 +2,7 @@
 
 Duzo is an open way for a restaurant to publish its menu and take orders from AI agents, without a platform in the middle. The restaurant owns the file, the UPI ID and the customer. The spec and the reference server are MIT licensed. Anyone can build their own implementation.
 
-Stewardship: SmartBozo Labs looks after the spec until a working group of restaurants takes it over. SmartBozo Labs also offers optional hosted services; nothing in this spec depends on them.
+Stewardship: Omprakash Jha (SmartBozo Labs, his one-person sole proprietorship) looks after the spec until a working group of restaurants takes it over. Through SmartBozo Labs he will offer optional hosted services; nothing in this spec depends on them.
 
 Status: draft v0.1, written December 2026. Section 6 (registry and discovery) added on 17 December 2026 without breaking older files. Expect breaking changes before v0.5.
 

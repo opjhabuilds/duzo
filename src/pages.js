@@ -156,7 +156,7 @@ export function homePage({ base, joined = false, joinError = '', form = {} }) {
   const val = (k) => esc(form[k] || '');
   const kinds = ['Independent restaurant', 'Cloud kitchen', 'Cafe or bakery', 'Chain or brand', 'Other'];
   const joinBlock = joined
-    ? `<div class="ok" role="status"><strong>Thank you. Your details reached us.</strong><br>Omprakash will get in touch personally, usually within two working days.</div>`
+    ? `<div class="ok" role="status"><strong>Thank you. Your details reached me.</strong><br>I will get in touch personally, usually within two working days.</div>`
     : `${joinError ? `<div class="error" role="alert">${esc(joinError)}</div>` : ''}
 <form class="join" method="post" action="/join#join" novalidate>
 <div class="field"><label for="restaurant_name">Restaurant or brand name</label><input id="restaurant_name" name="restaurant_name" type="text" maxlength="80" required value="${val('restaurant_name')}"></div>
@@ -164,7 +164,7 @@ export function homePage({ base, joined = false, joinError = '', form = {} }) {
 <div class="field"><label for="contact">Phone or email</label><input id="contact" name="contact" type="text" maxlength="80" required autocomplete="email" value="${val('contact')}"><small>Only used to reach you about the co-design group.</small></div>
 <div class="field"><label for="area">Area</label><input id="area" name="area" type="text" maxlength="60" placeholder="Kandivali East" value="${val('area')}"></div>
 <div class="field"><label for="kind">Type of business</label><select id="kind" name="kind">${kinds.map((k) => `<option${form.kind === k ? ' selected' : ''}>${k}</option>`).join('')}</select></div>
-<div class="field"><label for="message">Anything you want us to know (optional)</label><textarea id="message" name="message" maxlength="500">${val('message')}</textarea></div>
+<div class="field"><label for="message">Anything you want me to know (optional)</label><textarea id="message" name="message" maxlength="500">${val('message')}</textarea></div>
 <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <div class="field check"><input id="consent" name="consent" type="checkbox" value="yes" required><label for="consent" style="font-weight:400">Duzo may contact me about the co-design group. I have read the <a href="/privacy">privacy policy</a>.</label></div>
 <button type="submit">Send</button>
@@ -203,7 +203,7 @@ export function homePage({ base, joined = false, joinError = '', form = {} }) {
 <ol class="steps">
 <li><div><h3>You publish your menu</h3><p>One file with your dishes, prices, veg or non-veg, what is available right now and your UPI ID. You can change it any time, for example when a dish sells out.</p></div></li>
 <li><div><h3>An AI assistant finds you</h3><p>A customer asks an AI assistant for food nearby: Claude, ChatGPT, Gemini, Grok, Meta's Muse, Instinct or another. The assistant searches the open Duzo registry, reads your menu and checks what is available.</p></div></li>
-<li><div><h3>The order lands with you</h3><p>The customer confirms and pays your UPI ID directly. The order lands in your billing software (POS connection planned) or, for smaller restaurants, on a simple Duzo order page we set up for you, where you mark it paid, ready and collected.</p></div></li>
+<li><div><h3>The order lands with you</h3><p>The customer confirms and pays your UPI ID directly. The order lands in your billing software (POS connection planned) or, for smaller restaurants, on a simple Duzo order page I set up for you, where you mark it paid, ready and collected.</p></div></li>
 </ol>
 </div></section>
 
@@ -213,11 +213,11 @@ export function homePage({ base, joined = false, joinError = '', form = {} }) {
 <li>Your menu and your prices, in a file you control.</li>
 <li>Your customers and their orders.</li>
 <li>Every rupee of the order: payment goes to your own UPI ID.</li>
-<li>The freedom to leave. The standard is open source under the MIT licence, so nobody can lock you in, including us.</li>
+<li>The freedom to leave. The standard is open source under the MIT licence, so nobody can lock you in, including me.</li>
 </ul></div>
 <div><h2>What it will cost</h2>
 <p>The standard and the software are free and open source.</p>
-<p>When Duzo opens to restaurants, SmartBozo Labs will offer paid help for those who want it: setting up your menu, hosting it, and a phone line that takes voice orders in Hindi and Hinglish. Prices are not set yet. The restaurants in the co-design group will help decide them.</p>
+<p>When Duzo opens to restaurants, through SmartBozo Labs, my one-person business, I will offer paid help for those who want it: setting up your menu, hosting it, and a phone line that takes voice orders in Hindi and Hinglish. Prices are not set yet. The restaurants in the co-design group will help decide them.</p>
 <p>Duzo can sit next to the delivery apps you already use. Agent orders through Duzo come to you directly.</p>
 <p>Planned, not built yet: Duzo orders arriving inside the billing software you already use, and booking a rider at a fixed fee when you need delivery.</p></div>
 </div></section>
@@ -253,7 +253,7 @@ export function homePage({ base, joined = false, joinError = '', form = {} }) {
 
 <section id="join"><div class="wrap">
 <h2>Help shape Duzo</h2>
-<p class="lead">We are looking for ten Mumbai restaurants to design the standard with us: one short call a month, and a say in what goes into the menu file. No cost and no contract.</p>
+<p class="lead">I am looking for ten Mumbai restaurants to design the standard with me: one short call a month, and a say in what goes into the menu file. No cost and no contract.</p>
 ${joinBlock}
 </div></section>
 
@@ -325,7 +325,7 @@ export function demoPage({ base, menus }) {
 <li>"Order two veg puffs and a brownie from the bakery for pickup, name Test."</li>
 </ul>
 <h3 style="margin-top:28px">The restaurant side</h3>
-<p>Each restaurant has an order screen where it marks orders paid, ready and collected. The screens are locked with a password. Reviewers of our application have it.</p>
+<p>Each restaurant has an order screen where it marks orders paid, ready and collected. The screens are locked with a password. They are for restaurant staff only. The <a href="https://youtu.be/OC25Mudnusc">demo video</a> shows an order arriving.</p>
 <p><a href="/orders">Open the order screens</a></p>
 </div>
 </div></section>
@@ -438,6 +438,7 @@ export function termsPage({ base }) {
   const body = `<section><div class="wrap legal">
 <h1>Terms of use</h1>
 <p>Last updated: ${UPDATED}</p>
+<p>In these terms, I, me and we mean Omprakash Jha, trading as SmartBozo Labs, a one-person sole proprietorship.</p>
 <p>These terms cover the Duzo website and demo server at ${esc(base || 'duzo.now')}. Duzo is operated by ${esc(OPERATOR.legal)}, ${esc(OPERATOR.place)}. Contact: <a href="mailto:${OPERATOR.email}">${OPERATOR.email}</a>.</p>
 <h2>What this site is</h2>
 <p>Duzo is an open project in an early stage. The site explains the project, collects interest from restaurants and runs a public demo. The demo restaurants are made up. No food is sold through this site, and no money is collected by Duzo or SmartBozo Labs.</p>
@@ -452,7 +453,7 @@ export function termsPage({ base }) {
 <h2>Restaurant order screens</h2>
 <p>The order screens are protected by a password and are meant only for the people it was shared with. Do not share it further.</p>
 <h2>Open source</h2>
-<p>The Duzo spec, server code and documentation are published under the MIT licence at <a href="${OPERATOR.repo}">github.com/opjhabuilds/duzo</a>. That licence, not these terms, governs your use of the code. The Duzo name is a product brand of SmartBozo Labs.</p>
+<p>The Duzo spec, server code and documentation are published under the MIT licence at <a href="${OPERATOR.repo}">github.com/opjhabuilds/duzo</a>. That licence, not these terms, governs your use of the code. The Duzo name is held by Omprakash Jha (SmartBozo Labs, his one-person sole proprietorship).</p>
 <h2>No warranty</h2>
 <p>The site and demo are provided as they are, without any warranty. They may change, stop working or be taken down at any time. To the extent the law allows, we are not liable for any loss that comes from using them.</p>
 <h2>Changes</h2>
@@ -467,6 +468,7 @@ export function privacyPage({ base }) {
   const body = `<section><div class="wrap legal">
 <h1>Privacy policy</h1>
 <p>Last updated: ${UPDATED}</p>
+<p>In this policy, I, me and we mean Omprakash Jha, trading as SmartBozo Labs, a one-person sole proprietorship.</p>
 <p>This policy explains what the Duzo website and demo server at ${esc(base || 'duzo.now')} collect, and why. Duzo is operated by ${esc(OPERATOR.legal)}, ${esc(OPERATOR.place)}. Contact: <a href="mailto:${OPERATOR.email}">${OPERATOR.email}</a>. Our full postal address is available on request by email.</p>
 <h2>What we collect</h2>
 <ul class="plain">

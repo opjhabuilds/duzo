@@ -1,7 +1,7 @@
 {
   "name": "duzo",
   "version": "0.2.0",
-  "description": "Duzo: an open menu and ordering spec for restaurant-owned agent ordering, with a reference MCP server, a registry and a website. MIT licensed, stewarded by SmartBozo Labs.",
+  "description": "Duzo: an open menu and ordering spec for restaurant-owned agent ordering, with a reference MCP server, a registry and a website. MIT licensed, stewarded by Omprakash Jha (SmartBozo Labs, his one-person sole proprietorship).",
   "type": "module",
   "license": "MIT",
   "scripts": {
