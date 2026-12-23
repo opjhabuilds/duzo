@@ -6,10 +6,10 @@ const { closeStore } = await import('../src/store.js');
 const server = createApp().listen(0);
 const base = `http://localhost:${server.address().port}`;
 const pagesToCheck = {
-  '/': ['Let AI assistants order from your restaurant directly', 'Coming soon', 'No real restaurant takes orders through Duzo yet', '/terms', '/privacy', 'Omprakash Jha', 'how-it-works.mp4'],
+  '/': ['Let AI assistants order from your restaurant directly', 'Coming soon', 'No real restaurant takes orders through Duzo yet', '/terms', '/privacy', 'SmartBozo Labs', 'how-it-works.mp4'],
   '/demo': ['This is a demo', 'Sample Udupi Cafe', 'Sample Biryani Co.', 'Sample Bakehouse', 'Sample Kitchen', '/mcp'],
   '/r/sample-udupi-cafe': ['Sample restaurant', 'Masala Dosa', 'sampleudupi@examplebank'],
-  '/terms': ['Terms of use', 'trading as SmartBozo Labs', 'MIT'],
+  '/terms': ['Terms of use', 'operated by SmartBozo Labs', 'MIT'],
   '/privacy': ['Privacy policy', 'Neon', 'Vercel', 'Digital Personal Data Protection Act'],
 };
 for (const [p, words] of Object.entries(pagesToCheck)) {

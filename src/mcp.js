@@ -14,7 +14,7 @@ export function buildMcpServer(ctx = {}) {
       description: 'Find restaurants on Duzo that take orders directly, with no commission. Filter by area or pincode, cuisine, veg only, or open now; or pass a free-text query such as "dosa" or "biryani Malad". All restaurants on this demo server are made-up samples.',
       inputSchema: {
         query: z.string().max(80).optional().describe('Free text: a dish, cuisine, area or name'),
-        area: z.string().max(60).optional().describe('Area or pincode, for example "Kandivali" or "400101"'),
+        area: z.string().max(60).optional().describe('Area or pincode, for example "Andheri West" or "400058"'),
         cuisine: z.string().max(40).optional(),
         veg_only: z.boolean().optional().describe('Only restaurants whose whole menu is vegetarian'),
         open_now: z.boolean().optional().describe('Only restaurants open now, in India time'),

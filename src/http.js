@@ -55,8 +55,8 @@ function readSignup(body = {}) {
   let error = '';
   if (f.restaurant_name.length < 2) error = 'Please enter your restaurant or brand name.';
   else if (f.contact_name.length < 2) error = 'Please enter your name.';
-  else if (!/^[+0-9 ()-]{8,20}$/.test(f.contact) && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.contact)) error = 'Please enter a phone number or an email address I can reach you on.';
-  else if (body.consent !== 'yes' && body.consent !== true) error = 'Please tick the box so I am allowed to contact you.';
+  else if (!/^[+0-9 ()-]{8,20}$/.test(f.contact) && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.contact)) error = 'Please enter a phone number or an email address we can reach you on.';
+  else if (body.consent !== 'yes' && body.consent !== true) error = 'Please tick the box so we are allowed to contact you.';
   return { f, error, bot: Boolean(clean(body.website, 200)) };
 }
 
@@ -77,7 +77,7 @@ export function createApp() {
     if (error) return html(res, pages.homePage({ base, joinError: error, form: f }), 400);
     const ipHash = hashIp(clientIp(req));
     if ((await countSignupsSince(Date.now() - 3600e3, ipHash)) >= 5 || (await countSignupsSince(Date.now() - 86400e3)) >= 200) {
-      return html(res, pages.homePage({ base, joinError: 'Too many sign-ups right now. Please email me instead.', form: f }), 429);
+      return html(res, pages.homePage({ base, joinError: 'Too many sign-ups right now. Please email us instead.', form: f }), 429);
     }
     await addSignup({ ...f, ip_hash: ipHash });
     return html(res, pages.homePage({ base, joined: true }));
