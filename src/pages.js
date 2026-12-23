@@ -9,7 +9,7 @@ export const esc = (s) =>
 
 const OPERATOR = {
   short: 'SmartBozo Labs',
-  legal: 'SmartBozo Labs, a sole proprietorship based in Mumbai',
+  legal: 'SmartBozo Labs, a sole proprietorship based in Mumbai, India',
   place: 'Mumbai, India',
   email: 'opjha20@gmail.com',
   repo: 'https://github.com/opjhabuilds/duzo',
@@ -439,7 +439,7 @@ export function termsPage({ base }) {
 <h1>Terms of use</h1>
 <p>Last updated: ${UPDATED}</p>
 <p>In these terms, we and us mean SmartBozo Labs, which runs Duzo.</p>
-<p>These terms cover the Duzo website and demo server at ${esc(base || 'duzo.now')}. Duzo is operated by ${esc(OPERATOR.legal)}, ${esc(OPERATOR.place)}. Contact: <a href="mailto:${OPERATOR.email}">${OPERATOR.email}</a>.</p>
+<p>These terms cover the Duzo website and demo server at ${esc(base || 'duzo.now')}. Duzo is operated by ${esc(OPERATOR.legal)}. Contact: <a href="mailto:${OPERATOR.email}">${OPERATOR.email}</a>.</p>
 <h2>What this site is</h2>
 <p>Duzo is an open project in an early stage. The site explains the project, collects interest from restaurants and runs a public demo. The demo restaurants are made up. No food is sold through this site, and no money is collected by Duzo or SmartBozo Labs.</p>
 <h2>Using the demo</h2>
@@ -469,7 +469,7 @@ export function privacyPage({ base }) {
 <h1>Privacy policy</h1>
 <p>Last updated: ${UPDATED}</p>
 <p>In this policy, we and us mean SmartBozo Labs, which runs Duzo.</p>
-<p>This policy explains what the Duzo website and demo server at ${esc(base || 'duzo.now')} collect, and why. Duzo is operated by ${esc(OPERATOR.legal)}, ${esc(OPERATOR.place)}. Contact: <a href="mailto:${OPERATOR.email}">${OPERATOR.email}</a>. Our full postal address is available on request by email.</p>
+<p>This policy explains what the Duzo website and demo server at ${esc(base || 'duzo.now')} collect, and why. Duzo is operated by ${esc(OPERATOR.legal)}. Contact: <a href="mailto:${OPERATOR.email}">${OPERATOR.email}</a>. Our full postal address is available on request by email.</p>
 <h2>What we collect</h2>
 <ul class="plain">
 <li><strong>The co-design form.</strong> Restaurant name, your name, phone number or email, area, type of business and your message. We use these only to contact you about the Duzo co-design group.</li>
